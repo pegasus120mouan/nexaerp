@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    
+    --color-primary-50: #e6f0f7;
+    --color-primary-100: #cce1ef;
+    --color-primary-200: #99c3df;
+    --color-primary-300: #66a5cf;
+    --color-primary-400: #3387bf;
+    --color-primary-500: #1e3a5f;
+    --color-primary-600: #1a3354;
+    --color-primary-700: #162c49;
+    --color-primary-800: #12253e;
+    --color-primary-900: #0e1e33;
+    
+    --color-accent-50: #e6f7fc;
+    --color-accent-100: #b3e8f7;
+    --color-accent-200: #80d9f2;
+    --color-accent-300: #4dcaed;
+    --color-accent-400: #1abbe8;
+    --color-accent-500: #00a0e3;
+    --color-accent-600: #0090cc;
+    --color-accent-700: #0080b5;
+    --color-accent-800: #00709e;
+    --color-accent-900: #006087;
+    
+    --color-success-50: #f0f9e6;
+    --color-success-100: #d9f0c2;
+    --color-success-200: #c2e79e;
+    --color-success-300: #abde7a;
+    --color-success-400: #94d556;
+    --color-success-500: #7ab929;
+    --color-success-600: #6ea625;
+    --color-success-700: #629321;
+    --color-success-800: #56801d;
+    --color-success-900: #4a6d19;
+    
+    --color-warning-50: #fef5e6;
+    --color-warning-100: #fde6bf;
+    --color-warning-200: #fcd799;
+    --color-warning-300: #fbc873;
+    --color-warning-400: #fab94d;
+    --color-warning-500: #f7941d;
+    --color-warning-600: #de851a;
+    --color-warning-700: #c57617;
+    --color-warning-800: #ac6714;
+    --color-warning-900: #935811;
+}
+
+@keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
+}
