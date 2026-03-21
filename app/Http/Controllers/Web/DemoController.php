@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Mail\DemoEmailVerification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class DemoController extends Controller
 {
@@ -30,7 +32,19 @@ class DemoController extends Controller
             $response = Http::post(config('services.saas_admin.url') . '/api/v1/demo-requests', $validated);
 
             if ($response->successful()) {
-                return back()->with('success', 'Votre demande de démonstration a été enregistrée. Notre équipe vous contactera sous 24h.');
+                $data = $response->json('data');
+                
+                // Construire l'URL de vérification
+                $verificationUrl = url('/verify-email/' . $data['verification_token']);
+                
+                // Envoyer l'email de vérification au prospect
+                Mail::to($validated['email'])->send(new DemoEmailVerification([
+                    'name' => $validated['name'],
+                    'company' => $validated['company'],
+                    'verification_url' => $verificationUrl,
+                ]));
+
+                return back()->with('success', 'Un email de confirmation a été envoyé à ' . $validated['email'] . '. Veuillez vérifier votre boîte de réception pour confirmer votre demande.');
             }
 
             Log::error('Failed to send demo request to SaaS Admin', [
@@ -38,13 +52,13 @@ class DemoController extends Controller
                 'body' => $response->body(),
             ]);
 
-            return back()->with('success', 'Votre demande de démonstration a été enregistrée. Notre équipe vous contactera sous 24h.');
+            return back()->with('error', 'Une erreur est survenue. Veuillez réessayer.');
         } catch (\Exception $e) {
             Log::error('Exception while sending demo request to SaaS Admin', [
                 'message' => $e->getMessage(),
             ]);
 
-            return back()->with('success', 'Votre demande de démonstration a été enregistrée. Notre équipe vous contactera sous 24h.');
+            return back()->with('error', 'Une erreur est survenue. Veuillez réessayer.');
         }
     }
 }
