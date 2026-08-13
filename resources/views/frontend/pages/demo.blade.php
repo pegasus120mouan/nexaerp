@@ -81,15 +81,25 @@
                     </div>
                 </div>
 
-                <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-10">
+                <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-10 relative">
                     <h2 class="text-2xl font-bold text-gray-900 mb-2">Demander une démo</h2>
                     <p class="text-gray-600 mb-8">Remplissez ce formulaire et nous vous contacterons sous 24h.</p>
 
                     <form action="{{ url('/demo') }}" method="POST" class="space-y-5">
                         @csrf
+                        {{-- Honeypot anti-bot (ne pas remplir) --}}
+                        <div class="absolute left-[-9999px] opacity-0 h-0 overflow-hidden" aria-hidden="true">
+                            <label for="website">Site web</label>
+                            <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <input type="hidden" name="_form_started_at" value="{{ time() }}">
+
                         <div class="space-y-2">
                             <label for="name" class="block text-sm font-medium text-gray-700">Nom complet <span class="text-red-500">*</span></label>
-                            <input type="text" name="name" id="name" required placeholder="Jean Dupont" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00a0e3] focus:border-transparent transition-all">
+                            <input type="text" name="name" id="name" required placeholder="Jean Dupont" value="{{ old('name') }}" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00a0e3] focus:border-transparent transition-all">
+                            @error('name')
+                                <p class="text-sm text-red-600">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <div class="space-y-2">

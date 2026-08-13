@@ -14,6 +14,6 @@ Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 Route::get('/demo', [DemoController::class, 'index'])->name('demo');
-Route::post('/demo', [DemoController::class, 'store'])->name('demo.store');
+Route::post('/demo', [DemoController::class, 'store'])->middleware('throttle:5,1')->name('demo.store');
 
 Route::get('/verify-email/{token}', [EmailVerificationController::class, 'verify'])->name('email.verify');
