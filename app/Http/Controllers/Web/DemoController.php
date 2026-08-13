@@ -61,6 +61,18 @@ class DemoController extends Controller
                 '_form_started_at' => $startedAt,
             ]);
 
+            if ($response->status() === 422) {
+                $errors = $response->json('errors') ?? [];
+                if (isset($errors['phone'])) {
+                    return back()->withInput()->with('error', 'Ce numéro de téléphone a déjà été utilisé pour une demande de démo.');
+                }
+                if (isset($errors['email'])) {
+                    return back()->withInput()->with('error', 'Cette adresse email a déjà été utilisée pour une demande de démo.');
+                }
+
+                return back()->withInput()->with('error', 'Les informations saisies sont invalides. Veuillez vérifier le formulaire.');
+            }
+
             if ($response->successful()) {
                 $data = $response->json('data');
 
